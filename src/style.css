@@ -1,0 +1,168 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1014;
+  color: #eef3f7;
+  touch-action: none;
+}
+
+#view {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#hud-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.topbar, .toolbar, .controls, .telem, .overlay, .floats {
+  pointer-events: auto;
+}
+
+.topbar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stat, .anger-wrap, .toolbar label {
+  background: rgba(8, 12, 16, 0.62);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.anger-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 180px;
+}
+
+.anger-bar {
+  flex: 1;
+  height: 12px;
+  background: #2a3138;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.anger-fill {
+  height: 100%;
+  width: 0;
+  background: #e0a100;
+}
+
+.anger-fill.flash {
+  background: #e23b3b;
+  animation: flash 0.4s linear infinite;
+}
+
+@keyframes flash {
+  50% { opacity: 0.35; }
+}
+
+.toolbar {
+  position: absolute;
+  top: 52px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar button, .toolbar select, .panel button {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #243140;
+  color: inherit;
+}
+
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.ctrl {
+  min-width: 96px;
+  min-height: 64px;
+  border: 0;
+  border-radius: 12px;
+  background: #1f6feb;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ctrl.danger { background: #c93c3c; }
+.ctrl:disabled { opacity: 0.45; }
+
+.telem {
+  position: absolute;
+  left: 12px;
+  bottom: 16px;
+  background: rgba(8, 12, 16, 0.78);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.hidden { display: none; }
+
+.floats {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffe08a;
+  text-shadow: 0 2px 8px #000;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  background: #17202a;
+  padding: 24px 28px;
+  border-radius: 16px;
+  min-width: 260px;
+}
+
+.panel button {
+  min-width: 96px;
+  min-height: 64px;
+  margin-top: 8px;
+}
